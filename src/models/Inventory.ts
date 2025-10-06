@@ -16,12 +16,15 @@ const InventorySchema = new Schema(
       required: true,
       minlength: 1,
       trim: true
-    }
+    },
+    deletedAt:{ type: Date, default: null },
+    clientId: { type: String, index: true, sparse: true } 
   },
   {
     collection: "inventory",
     collation: { locale: "en", strength: 2 },
-    versionKey: false
+    versionKey: false,
+    timestamps: true
   }
 );
 
@@ -42,6 +45,12 @@ InventorySchema.index(
     collation: { locale: "en", strength: 2 }
   }
 );
+
+// Index on updated at
+InventorySchema.index({ updatedAt: 1 });
+
+// Index on deleted at
+InventorySchema.index({ deletedAt: 1 });
 
 /* -----------------------------
    Input Validation Helper
